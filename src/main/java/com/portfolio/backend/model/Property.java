@@ -3,6 +3,8 @@ package com.portfolio.backend.model;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Document(collection = "properties")
 public class Property {
@@ -13,9 +15,11 @@ public class Property {
     private String description;
     private String price;
     private String location;
+    private String mapLocation;
     private Double area;
     private String type; // "house" or "land"
     private String imageUrl;
+    private List<String> imageUrls = new ArrayList<>();
     private String contactPhone;
     private String contactName;
     private String status; // "available" or "sold"
@@ -79,6 +83,14 @@ public class Property {
         this.location = location;
     }
 
+    public String getMapLocation() {
+        return mapLocation;
+    }
+
+    public void setMapLocation(String mapLocation) {
+        this.mapLocation = mapLocation;
+    }
+
     public Double getArea() {
         return area;
     }
@@ -101,6 +113,14 @@ public class Property {
 
     public void setImageUrl(String imageUrl) {
         this.imageUrl = imageUrl;
+    }
+
+    public List<String> getImageUrls() {
+        return imageUrls;
+    }
+
+    public void setImageUrls(List<String> imageUrls) {
+        this.imageUrls = imageUrls;
     }
 
     public String getContactPhone() {

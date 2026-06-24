@@ -35,6 +35,7 @@ public class PropertyController {
     @PostMapping
     public ResponseEntity<Property> createProperty(@RequestBody Property property) {
         property.setCreatedAt(LocalDateTime.now());
+        normalizePropertyImages(property);
         if (property.getStatus() == null || property.getStatus().isEmpty()) {
             property.setStatus("available");
         }
@@ -51,9 +52,12 @@ public class PropertyController {
             property.setDescription(propertyDetails.getDescription());
             property.setPrice(propertyDetails.getPrice());
             property.setLocation(propertyDetails.getLocation());
+            property.setMapLocation(propertyDetails.getMapLocation());
             property.setArea(propertyDetails.getArea());
             property.setType(propertyDetails.getType());
             property.setImageUrl(propertyDetails.getImageUrl());
+            property.setImageUrls(propertyDetails.getImageUrls());
+            normalizePropertyImages(property);
             property.setContactPhone(propertyDetails.getContactPhone());
             property.setContactName(propertyDetails.getContactName());
             property.setStatus(propertyDetails.getStatus());
@@ -62,6 +66,19 @@ public class PropertyController {
             return ResponseEntity.ok(updatedProperty);
         } else {
             return ResponseEntity.notFound().build();
+        }
+    }
+
+    private void normalizePropertyImages(Property property) {
+        if (property.getImageUrls() == null || property.getImageUrls().isEmpty()) {
+            if (property.getImageUrl() != null && !property.getImageUrl().isBlank()) {
+                property.setImageUrls(List.of(property.getImageUrl()));
+            }
+            return;
+        }
+
+        if (property.getImageUrl() == null || property.getImageUrl().isBlank()) {
+            property.setImageUrl(property.getImageUrls().get(0));
         }
     }
 
