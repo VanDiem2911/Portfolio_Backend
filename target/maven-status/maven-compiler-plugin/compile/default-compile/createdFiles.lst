@@ -1,0 +1,8 @@
+com\portfolio\backend\model\Property.class
+com\portfolio\backend\config\WebConfig.class
+com\portfolio\backend\BackendApplication.class
+com\portfolio\backend\controller\PropertyController.class
+com\portfolio\backend\repository\PropertyRepository.class
+com\portfolio\backend\config\AuthInterceptor.class
+com\portfolio\backend\controller\AuthController.class
+com\portfolio\backend\config\DatabaseSeeder.class
